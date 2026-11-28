@@ -79,35 +79,35 @@ resource "aws_lambda_function" "isolate_ec2" {
   }
 }
 
-# 4. Security Hub Custom Action (SOAR Trigger from Console)
-resource "aws_securityhub_action_target" "isolate_action" {
-  name        = "IsolateEC2Instance"
-  identifier  = "IsolateEC2Action"
-  description = "Triggers SOAR Lambda to isolate a compromised EC2 instance"
-}
+# 4. Security Hub Custom Action (Disabled: requires Security Hub subscription)
+# resource "aws_securityhub_action_target" "isolate_action" {
+#   name        = "IsolateEC2Instance"
+#   identifier  = "IsolateEC2Action"
+#   description = "Triggers SOAR Lambda to isolate a compromised EC2 instance"
+# }
 
-# 5. EventBridge Rule listening to Security Hub Custom Action
-resource "aws_cloudwatch_event_rule" "securityhub_custom_action_rule" {
-  name        = "soar-securityhub-isolate-ec2-rule"
-  description = "Routes Security Hub IsolateEC2Action to Lambda"
-
-  event_pattern = jsonencode({
-    source      = ["aws.securityhub"]
-    detail-type = ["Security Hub Findings - Custom Action"]
-    resources   = [aws_securityhub_action_target.isolate_action.arn]
-  })
-}
-
-resource "aws_cloudwatch_event_target" "lambda_target" {
-  rule      = aws_cloudwatch_event_rule.securityhub_custom_action_rule.name
-  target_id = "IsolateEC2LambdaTarget"
-  arn       = aws_lambda_function.isolate_ec2.arn
-}
-
-resource "aws_lambda_permission" "allow_eventbridge" {
-  statement_id  = "AllowExecutionFromEventBridge"
-  action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.isolate_ec2.function_name
-  principal     = "events.amazonaws.com"
-  source_arn    = aws_cloudwatch_event_rule.securityhub_custom_action_rule.arn
-}
+# 5. EventBridge Rule listening to Security Hub Custom Action (Disabled with Security Hub)
+# resource "aws_cloudwatch_event_rule" "securityhub_custom_action_rule" {
+#   name        = "soar-securityhub-isolate-ec2-rule"
+#   description = "Routes Security Hub IsolateEC2Action to Lambda"
+#
+#   event_pattern = jsonencode({
+#     source      = ["aws.securityhub"]
+#     detail-type = ["Security Hub Findings - Custom Action"]
+#     resources   = [aws_securityhub_action_target.isolate_action.arn]
+#   })
+# }
+#
+# resource "aws_cloudwatch_event_target" "lambda_target" {
+#   rule      = aws_cloudwatch_event_rule.securityhub_custom_action_rule.name
+#   target_id = "IsolateEC2LambdaTarget"
+#   arn       = aws_lambda_function.isolate_ec2.arn
+# }
+#
+# resource "aws_lambda_permission" "allow_eventbridge" {
+#   statement_id  = "AllowExecutionFromEventBridge"
+#   action        = "lambda:InvokeFunction"
+#   function_name = aws_lambda_function.isolate_ec2.function_name
+#   principal     = "events.amazonaws.com"
+#   source_arn    = aws_cloudwatch_event_rule.securityhub_custom_action_rule.arn
+# }
