@@ -13,14 +13,14 @@ module "week1_logging" {
   environment  = var.environment
 }
 
-module "week2_threat_detection" {
-  source       = "./modules/week2"
-  aws_region   = var.aws_region
-  project_name = var.project_name
-  environment  = var.environment
+#module "week2_threat_detection" {
+  #source       = "./modules/week2"
+  #aws_region   = var.aws_region
+  #project_name = var.project_name
+  #environment  = var.environment
 
-  depends_on = [module.week1_logging]
-}
+  #depends_on = [module.week1_logging]
+#}
 
 module "week3_incident_response" {
   source       = "./modules/week3"
@@ -28,7 +28,7 @@ module "week3_incident_response" {
   project_name = var.project_name
   environment  = var.environment
 
-  depends_on = [module.week2_threat_detection]
+  #depends_on = [module.week2_threat_detection]
 }
 module "week4_automation" {
   source       = "./modules/week4"
