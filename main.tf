@@ -30,6 +30,9 @@ module "week3_incident_response" {
 
   #depends_on = [module.week2_threat_detection]
 }
+#module "week3_enhancement" {
+  #source = "./modules/week3/enhancement"
+#}
 module "week4_automation" {
   source       = "./modules/week4"
   aws_region   = var.aws_region
