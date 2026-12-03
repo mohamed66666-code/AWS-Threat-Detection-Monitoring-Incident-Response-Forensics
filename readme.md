@@ -33,7 +33,8 @@
 > **ملاحظة:** تأكد من وضع صورة المخطط المعماري داخل مجلد `Deliverables/Diagrams/` باسم `architecture-diagram.png` (أو تعديل اسم الملف أدناه ليطابق اسم الصورة داخل المجلد).
 
 <p align="center">
-  <img src="Deliverables/Diagrams/architecture-diagram.png" alt="AWS Threat Detection, Monitoring, Incident Response & Forensics Architecture" width="100%" />
+  <img src="Deliverables/Diagrams/Screenshot 2026-12-01 211254.png
+" alt="AWS Threat Detection, Monitoring, Incident Response & Forensics Architecture" width="100%" />
 </p>
 
 ### 2. شرح طبقات المعمارية وتدفق البيانات (Data & Control Flow)
