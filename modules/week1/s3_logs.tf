@@ -83,11 +83,6 @@ resource "aws_s3_bucket_policy" "cloudtrail_bucket_policy" {
         }
         Action   = "s3:PutObject"
         Resource = "${aws_s3_bucket.central_logs.arn}/cloudtrail/AWSLogs/${data.aws_caller_identity.current.account_id}/*"
-        Condition = {
-          StringEquals = {
-            "s3:x-amz-acl" = "bucket-owner-full-control"
-          }
-        }
       },
       {
         Sid    = "AWSConfigBucketPermissionsCheck"
@@ -99,6 +94,15 @@ resource "aws_s3_bucket_policy" "cloudtrail_bucket_policy" {
         Resource = aws_s3_bucket.central_logs.arn
       },
       {
+        Sid    = "AWSConfigBucketExistenceCheck"
+        Effect = "Allow"
+        Principal = {
+          Service = "config.amazonaws.com"
+        }
+        Action   = "s3:ListBucket"
+        Resource = aws_s3_bucket.central_logs.arn
+      },
+      {
         Sid    = "AWSConfigBucketDelivery"
         Effect = "Allow"
         Principal = {
@@ -106,11 +110,6 @@ resource "aws_s3_bucket_policy" "cloudtrail_bucket_policy" {
         }
         Action   = "s3:PutObject"
         Resource = "${aws_s3_bucket.central_logs.arn}/config/AWSLogs/${data.aws_caller_identity.current.account_id}/*"
-        Condition = {
-          StringEquals = {
-            "s3:x-amz-acl" = "bucket-owner-full-control"
-          }
-        }
       },
       {
         Sid    = "ELBAccessLogsWrite"
@@ -119,7 +118,16 @@ resource "aws_s3_bucket_policy" "cloudtrail_bucket_policy" {
           AWS = "arn:aws:iam::127311923021:root"
         }
         Action   = "s3:PutObject"
-        Resource = "${aws_s3_bucket.central_logs.arn}/*"
+        Resource = "${aws_s3_bucket.central_logs.arn}/elb-logs/*"
+      },
+      {
+        Sid    = "ELBAccessLogsGetBucketAcl"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::127311923021:root"
+        }
+        Action   = "s3:GetBucketAcl"
+        Resource = aws_s3_bucket.central_logs.arn
       },
       {
         Sid    = "S3ServerAccessLogsPolicy"

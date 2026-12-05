@@ -1,7 +1,7 @@
 variable "enable_ir_simulation" {
   description = "Toggle to deploy controlled incident simulation resources"
   type        = bool
-  default     = false
+  default     = true
 }
 
 resource "random_id" "sim_suffix" {
