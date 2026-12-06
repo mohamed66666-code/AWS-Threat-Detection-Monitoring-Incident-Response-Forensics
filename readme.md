@@ -41,7 +41,6 @@
 
 ## 3. تفاصيل المراحل
 
-<<<<<<< HEAD
 ### Week 1 — Logging & Audit Foundation
 
 **الحالة: منشورة من خلال `module.week1_logging`.**
