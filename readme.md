@@ -22,10 +22,10 @@
 
 ## 2. المعمارية
 
-ضع صورة المعمارية في المسار التالي:
 
-`Deliverables/Diagrams/architecture-diagram.png`
-
+p align="center">
+  <img src="Deliverables/Diagrams/Screenshot 2026-12-06 193218.png" alt="AWS Threat Detection, Monitoring, Incident Response & Forensics Architecture" width="100%" />
+</p>
 ```md
 ![AWS Threat Detection and Incident Response Architecture](Deliverables/Diagrams/architecture-diagram.png)
 ```
