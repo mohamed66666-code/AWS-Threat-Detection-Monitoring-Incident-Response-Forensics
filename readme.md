@@ -43,9 +43,16 @@
 
 ## 3. تفاصيل المراحل
 
+<<<<<<< HEAD
 ### Week 1 — Logging & Audit Foundation
 
 **الحالة: منشورة من خلال `module.week1_logging`.**
+=======
+
+<p align="center">
+  <img src="Deliverables/Diagrams/Screenshot 2026-12-01 211254.png" alt="AWS Threat Detection, Monitoring, Incident Response & Forensics Architecture" width="100%" />
+</p>
+>>>>>>> 7711dc4a05f0ef4c51650b71c0c09e94fea845a5
 
 #### مصادر السجلات
 
@@ -403,3 +410,60 @@ terraform destroy
 * **التقنيات المستخدمة:** `Terraform`, `Python (boto3)`, `AWS Lambda`, `EventBridge`, `SSM (Run Command & Automation)`, `Step Functions`, `Bash`, `Git`.
 * **الهدف من شغلها:** توحيد بيئة العمل، ضمان سلامة الأدلة رقمياً، أتمتة الاستجابة للحوادث بالكامل، وإخراج المشروع كمنتج متكامل وجاهز للعرض.
 * **من يستفيد من شغلها:** **جميع أعضاء الفريق** (بدءاً من البنية المشتركة وحتى العرض النهائي)، **محمد الخباطي وأميرة السيد** (من خلال سكربتات جمع الأدلة والتقارير الآلية)، ولجنة التقييم والجهات المستفيدة.
+<<<<<<< HEAD
+=======
+
+## 📂 خامساً: هيكل المشروع البرمجي (Repository Structure)
+
+```text
+├── Deliverables/
+│   ├── Delivrables/                # المخرجات النهائية والتقارير المعتمدة (24 Deliverable)
+│   ├── Diagrams/                   # المخططات المعمارية وتدفق البيانات (Architecture Diagrams)
+│   └── Elkhabaty Enhancmet/        # تحسينات وإضافات التحقيق الجنائي والـ Playbooks
+├── modules/
+│   ├── week1/                      # مرحلة تأسيس السجلات والتدقيق
+│   │   ├── athena.tf               # قواعد بيانات وجداول Athena للاستعلام السريع
+│   │   ├── cloudtrail.tf           # إعداد CloudTrail وتشفيره بـ KMS
+│   │   ├── cloudwatch_logs.tf      # مجموعات السجلات والفلاتر والإنذارات
+│   │   ├── config.tf               # مسجل AWS Config
+│   │   ├── elb.tf                  # سجلات موازن الأحمال ALB/ELB
+│   │   ├── s3_logs.tf              # مخزن السجلات المركزي وسياسات الحماية
+│   │   ├── vpc_flow_logs.tf        # سجلات حركة الشبكة
+│   │   ├── variables.tf            # متغيرات الوحدة الأولى
+│   │   └── outputs.tf              # مخرجات الوحدة الأولى
+│   ├── week2/                      # مرحلة اكتشاف التهديدات والامتثال
+│   │   ├── config_rules.tf         # قواعد الامتثال الآلية
+│   │   ├── detective.tf            # خدمة التحقيق البصري Detective
+│   │   ├── guardduty.tf            # محرك اكتشاف التهديدات GuardDuty
+│   │   ├── inspector.tf            # فحص الثغرات Inspector
+│   │   ├── macie.tf                # اكتشاف البيانات الحساسة Macie
+│   │   ├── securityhub.tf          # لوحة تجميع التنبيهات ومعايير FSBP
+│   │   ├── trusted_advisor.tf      # فحوصات Trusted Advisor
+│   │   ├── variables.tf            # متغيرات الوحدة الثانية
+│   │   └── outputs.tf              # مخرجات الوحدة الثانية
+│   ├── week3/                      # مرحلة الاستجابة للحوادث والتحقيق الجنائي
+│   │   ├── enhancement/            # تحسينات جمع الأدلة والتقارير الآلية
+│   │   │   ├── memory_system_acquisition.tf
+│   │   │   ├── post_incident_report.tf
+│   │   │   └── post_incident_report_generator.zip
+│   │   ├── containment_forensics.sh # سكربت الاحتواء وجمع الأدلة الجنائية
+│   │   ├── ec2_target.tf           # الخادم المستهدف في محاكاة الاختراق
+│   │   ├── ir_simulation.tf        # موارد محاكاة الهجمات (IAM / S3)
+│   │   ├── variables.tf            # متغيرات الوحدة الثالثة
+│   │   └── outputs.tf              # مخرجات الوحدة الثالثة
+│   └── week4/                      # مرحلة الأتمتة والاستجابة السريعة (SOAR)
+│       ├── lambda_remediation.py   # كود Python للاستجابة التلقائية والعزل
+│       ├── lambda_remediation.zip  # حزمة النشر لدالة Lambda
+│       ├── soar_automation.tf      # قواعد EventBridge وربط الأتمتة
+│       ├── ssm_automation.tf       # مستندات أتمتة SSM للعزل وأخذ Snapshots
+│       ├── variables.tf            # متغيرات الوحدة الرابعة
+│       └── outputs.tf              # مخرجات الوحدة الرابعة
+├── main.tf                         # نقطة الانطلاق الرئيسية وربط كافة الوحدات (Modules)
+├── provider.tf                     # إعدادات مزود الخدمة AWS
+├── backend.tf                      # إعدادات تخزين حالة Terraform (State)
+├── variables.tf                    # المتغيرات العامة للمشروع
+├── outputs.tf                      # المخرجات النهائية للمشروع
+├── versions.tf                     # إصدارات Terraform والـ Providers
+└── test.yaml                       # ملف اختبارات التحقق
+```
+>>>>>>> 7711dc4a05f0ef4c51650b71c0c09e94fea845a5
