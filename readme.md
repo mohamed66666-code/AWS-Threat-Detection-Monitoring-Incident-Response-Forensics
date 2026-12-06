@@ -45,12 +45,7 @@
 ### Week 1 — Logging & Audit Foundation
 
 **الحالة: منشورة من خلال `module.week1_logging`.**
-=======
 
-<p align="center">
-  <img src="Deliverables/Diagrams/Screenshot 2026-12-01 211254.png" alt="AWS Threat Detection, Monitoring, Incident Response & Forensics Architecture" width="100%" />
-</p>
->>>>>>> 7711dc4a05f0ef4c51650b71c0c09e94fea845a5
 
 #### مصادر السجلات
 
