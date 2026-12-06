@@ -23,23 +23,6 @@ resource "aws_iam_access_key" "simulated_exposed_key" {
   user  = aws_iam_user.simulated_compromised_user[0].name
 }
 
-# Containment Policy: Explicit Deny All (Revoke IAM Permissions)
-resource "aws_iam_user_policy" "containment_deny_all" {
-  count = var.enable_ir_simulation ? 1 : 0
-  name  = "EmergencyContainmentDenyAll"
-  user  = aws_iam_user.simulated_compromised_user[0].name
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect   = "Deny"
-        Action   = "*"
-        Resource = "*"
-      }
-    ]
-  })
-}
 
 # Simulation Scenario 3: Misconfigured / Public-Read S3 Bucket (Lab Test)
 resource "aws_s3_bucket" "simulated_public_bucket" {
@@ -51,3 +34,47 @@ resource "aws_s3_bucket" "simulated_public_bucket" {
     Purpose = "IncidentResponseSimulation"
   }
 }
+resource "aws_s3_bucket_public_access_block" "simulated_public_bucket" {
+  count                   = var.enable_ir_simulation ? 1 : 0
+  bucket                  = aws_s3_bucket.simulated_public_bucket[0].id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+resource "aws_iam_user_policy" "emergency_deny_all" {
+  count = var.enable_ir_simulation ? 1 : 0
+
+  name = "EmergencyContainmentDenyAll"
+  user = aws_iam_user.simulated_compromised_user[0].name
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect   = "Deny"
+        Action   = "*"
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+resource "aws_iam_policy" "emergency_deny_all" {
+  count = var.enable_ir_simulation ? 1 : 0
+
+  name        = "EmergencyContainmentDenyAll"
+  description = "Emergency deny-all policy for compromised lab IAM user"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [{
+      Effect   = "Deny"
+      Action   = "*"
+      Resource = "*"
+    }]
+  })
+}
+
