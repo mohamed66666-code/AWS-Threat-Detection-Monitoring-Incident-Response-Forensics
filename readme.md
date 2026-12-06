@@ -280,7 +280,7 @@ aws events put-events \
 ## 8. هيكل المستودع
 
 ```text
-test1/
+/
 ├── main.tf
 ├── provider.tf
 ├── backend.tf
