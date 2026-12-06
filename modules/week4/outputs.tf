@@ -7,7 +7,7 @@ output "remediation_lambda_arn" {
 }
 
 #output "securityhub_custom_action_arn" {
-  #value = aws_securityhub_action_target.isolate_action.arn
+#value = aws_securityhub_action_target.isolate_action.arn
 #}
 
 output "ssm_runbook_name" {

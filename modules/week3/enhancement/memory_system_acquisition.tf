@@ -4,16 +4,15 @@ variable "project_name" {
   default     = "depi-aws-ir"
 }
 
-variable "target_instance_ids" {
-  description = "List of EC2 Instance IDs to collect volatile system info from prior to isolation"
-  type        = list(string)
-  default     = []
-}
-
 variable "evidence_bucket_name" {
   description = "Existing S3 bucket name for forensic artifacts (leave empty to create one)"
   type        = string
   default     = ""
+}
+
+variable "ec2_ssm_role_name" {
+  type    = string
+  default = ""
 }
 
 variable "tags" {
@@ -41,7 +40,7 @@ locals {
 resource "aws_s3_bucket" "forensics_artifacts" {
   count         = var.evidence_bucket_name == "" ? 1 : 0
   bucket        = local.forensics_bucket
-  force_destroy = true
+  force_destroy = false
 
   tags = merge(var.tags, {
     Name = local.forensics_bucket
@@ -78,6 +77,16 @@ resource "aws_s3_bucket_public_access_block" "forensics_artifacts_pab" {
   restrict_public_buckets = true
 }
 
+resource "aws_iam_role_policy" "ec2_evidence_upload" {
+  count = var.ec2_ssm_role_name == "" ? 0 : 1
+  name  = "${var.project_name}-evidence-upload"
+  role  = var.ec2_ssm_role_name
+  policy = jsonencode({ Version = "2012-10-17", Statement = [
+    { Effect = "Allow", Action = ["s3:PutObject", "s3:AbortMultipartUpload"], Resource = "arn:aws:s3:::${local.forensics_bucket}/*" },
+    { Effect = "Allow", Action = ["s3:ListBucket"], Resource = "arn:aws:s3:::${local.forensics_bucket}" }
+  ] })
+}
+
 # SSM Document: Collect Process List, Network Connections, and Logged-in Users
 resource "aws_ssm_document" "pre_isolation_system_acquisition" {
   name            = "${var.project_name}-pre-isolation-sys-acq"
@@ -103,7 +112,8 @@ mainSteps:
       runCommand:
         - |
           set -euo pipefail
-          INSTANCE_ID=$(curl -s --max-time 2 http://169.254.169.254/latest/meta-data/instance-id || hostname)
+          TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 60" --max-time 2 || true)
+          INSTANCE_ID=$(curl -sS -H "X-aws-ec2-metadata-token: $${TOKEN}" --max-time 2 http://169.254.169.254/latest/meta-data/instance-id || hostname)
           TS=$(date -u +"%Y%m%dT%H%M%SZ")
           WORKDIR="/tmp/forensics_$${INSTANCE_ID}_$${TS}"
           mkdir -p "$WORKDIR"
@@ -208,25 +218,7 @@ resource "aws_iam_role_policy" "ssm_acquisition_orchestrator_policy" {
   })
 }
 
-# Optional: Run SSM Acquisition automatically when target_instance_ids are supplied
-resource "aws_ssm_association" "pre_isolation_collection" {
-  count = length(var.target_instance_ids) > 0 ? 1 : 0
-  name  = aws_ssm_document.pre_isolation_system_acquisition.name
-
-  targets {
-    key    = "InstanceIds"
-    values = var.target_instance_ids
-  }
-
-  parameters = {
-    EvidenceBucket = local.forensics_bucket
-    IncidentId     = "INC-PRE-ISOLATION"
-  }
-
-  depends_on = [
-    aws_s3_bucket.forensics_artifacts
-  ]
-}
+# Invoke this document from the containment workflow at incident time, before isolation.
 
 output "forensics_evidence_bucket" {
   description = "S3 bucket storing collected volatile system artifacts"

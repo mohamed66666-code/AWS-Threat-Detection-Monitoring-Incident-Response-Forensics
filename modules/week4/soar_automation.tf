@@ -38,7 +38,7 @@ resource "aws_iam_role_policy" "soar_lambda_policy" {
         Action = [
           "ec2:ModifyInstanceAttribute",
           "ec2:DescribeInstances",
-          "ec2:CreateSnapshot"
+          "ec2:DescribeSecurityGroups"
         ]
         Resource = "*"
       },

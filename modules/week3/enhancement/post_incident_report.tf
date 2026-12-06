@@ -105,28 +105,13 @@ def lambda_handler(event, context):
 
     detail = event.get("detail", {}) if isinstance(event, dict) else {}
     incident_id = detail.get("incident_id", default_incident_id)
-    scenario = detail.get("scenario", "EC2 / IAM / S3 Lab Simulation")
-    severity = detail.get("severity", "High")
-    affected_resources = detail.get("affected_resources", ["N/A"])
-    containment_actions = detail.get(
-        "containment_actions",
-        [
-            "Collected volatile system data (processes, network connections, logged-in users) prior to isolation",
-            "Isolated affected workload / revoked or rotated compromised credentials / enforced S3 access controls",
-            "Captured forensic snapshot and preserved evidence artifacts",
-        ],
-    )
-    root_cause = detail.get(
-        "root_cause",
-        "Misconfiguration or credential exposure simulated in the controlled AWS lab environment.",
-    )
-    lessons_learned = detail.get(
-        "lessons_learned",
-        [
-            "Capture volatile host state before network isolation to preserve active sockets and sessions.",
-            "Standardize post-containment Markdown reporting for rapid audit and handover.",
-        ],
-    )
+    scenario = detail.get("scenario", "AWS Incident Response Lab")
+    severity = detail.get("severity", "Unspecified")
+    affected_resources = detail.get("affected_resources", [])
+    action_results = detail.get("action_results", {})
+    containment_actions = detail.get("containment_actions", [])
+    root_cause = detail.get("root_cause", "Pending analyst confirmation; automation did not assert a root cause.")
+    lessons_learned = detail.get("lessons_learned", [])
 
     if isinstance(affected_resources, list):
         resources_md = "\n".join(f"- `{r}`" for r in affected_resources)
@@ -158,21 +143,26 @@ def lambda_handler(event, context):
 - **Evidence Bucket:** `{bucket}`
 
 ## 1. Executive Summary
-Containment activities for incident **{incident_id}** ({scenario}) have concluded. Affected assets were isolated/remediated and forensic evidence was collected for review and root cause verification.
+Report generated from a ContainmentCompleted event for **{incident_id}** ({scenario}). Action results below reflect statuses supplied by the response workflow; missing statuses are not assumed successful.
 
 ## 2. Affected Resources
 {resources_md}
 
-## 3. Containment Actions Executed
+## 3. Containment Action Results
+```json
+{json.dumps(action_results, indent=2, default=str)}
+```
+
+## 4. Containment Actions Reported
 {actions_md}
 
-## 4. Collected Forensic Evidence
+## 5. Collected Forensic Evidence
 {evidence_md}
 
-## 5. Root Cause Analysis (Preliminary)
+## 6. Root Cause Analysis (Preliminary)
 {root_cause}
 
-## 6. Lessons Learned & Next Steps
+## 7. Lessons Learned & Next Steps
 {lessons_md}
 
 ---
