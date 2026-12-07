@@ -37,28 +37,10 @@ resource "aws_s3_bucket" "simulated_public_bucket" {
 resource "aws_s3_bucket_public_access_block" "simulated_public_bucket" {
   count                   = var.enable_ir_simulation ? 1 : 0
   bucket                  = aws_s3_bucket.simulated_public_bucket[0].id
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
-}
-resource "aws_iam_user_policy" "emergency_deny_all" {
-  count = var.enable_ir_simulation ? 1 : 0
-
-  name = "EmergencyContainmentDenyAll"
-  user = aws_iam_user.simulated_compromised_user[0].name
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-
-    Statement = [
-      {
-        Effect   = "Deny"
-        Action   = "*"
-        Resource = "*"
-      }
-    ]
-  })
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
 }
 
 resource "aws_iam_policy" "emergency_deny_all" {
